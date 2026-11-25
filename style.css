@@ -1,0 +1,265 @@
+/* Estilos Globales y Glassmorphism para Quindi: Estela de Polen */
+:root {
+  --color-turquoise: hsl(172, 65%, 45%);
+  --color-turquoise-glow: hsl(172, 85%, 60%);
+  --color-coral: hsl(8, 85%, 64%);
+  --color-saffron: hsl(42, 95%, 58%);
+  --color-orchid: hsl(318, 60%, 55%);
+  --color-indigo-night: hsl(238, 45%, 16%);
+  
+  --bg-glass: hsla(238, 45%, 16%, 0.72);
+  --border-glass: hsla(172, 65%, 45%, 0.35);
+  --text-primary: hsl(0, 0%, 98%);
+  --text-muted: hsl(238, 20%, 75%);
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-indigo-night);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Header Flotante Glassmorphism */
+#game-header {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.title-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+}
+
+.title-badge .icon {
+  font-size: 1.5rem;
+}
+
+.title-badge h1 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.version-tag {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  background: hsla(172, 65%, 45%, 0.25);
+  color: var(--color-turquoise-glow);
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.stats-pills {
+  display: flex;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s ease;
+}
+
+.amber-pill {
+  border-color: hsla(42, 95%, 58%, 0.5);
+  color: var(--color-saffron);
+}
+
+.chaquira-pill {
+  border-color: hsla(172, 65%, 45%, 0.5);
+  color: var(--color-turquoise-glow);
+}
+
+.action-pill {
+  cursor: pointer;
+  background: hsla(172, 65%, 45%, 0.25);
+  border-color: var(--color-turquoise);
+  color: var(--text-primary);
+}
+
+.action-pill:hover {
+  background: var(--color-turquoise);
+  color: var(--color-indigo-night);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px hsla(172, 65%, 45%, 0.4);
+}
+
+/* Tarjeta de Estado de Quindi */
+#player-status-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 10;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  padding: 16px 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 250px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.status-row .label {
+  color: var(--text-muted);
+}
+
+.feather-icons {
+  display: flex;
+  gap: 6px;
+  font-size: 1.15rem;
+}
+
+.feather {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.feather.active {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px var(--color-turquoise));
+}
+
+.nectar-bar-wrapper {
+  width: 110px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#nectar-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-coral), var(--color-saffron));
+  transition: width 0.1s linear;
+}
+
+.badge-amber {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: hsla(42, 95%, 58%, 0.2);
+  color: var(--color-saffron);
+  border: 1px solid hsla(42, 95%, 58%, 0.4);
+  font-weight: 600;
+}
+
+/* Guía de Controles Lateral */
+#controls-guide {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  padding: 16px 20px;
+  border-radius: 16px;
+  max-width: 320px;
+  font-size: 0.82rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+#controls-guide h3 {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: var(--color-turquoise-glow);
+}
+
+#controls-guide ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#controls-guide kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.legal-badge {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.legal-badge a {
+  color: var(--color-turquoise-glow);
+  text-decoration: none;
+}
+
+.legal-badge a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quindi: Estela de Polen (Quindi: Pollen Trail) — Prototipo 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Contenedor del Canvas 3D WebGL -->
+  <div id="canvas-container"></div>
+
+  <!-- HUD Diegético y Paneles Glassmorphism -->
+  <header id="game-header">
+    <div class="title-badge">
+      <span class="icon">🌸</span>
+      <h1>QUINDI: Estela de Polen</h1>
+      <span class="version-tag">Prototipo 3D Seguro • v0.1</span>
+    </div>
+    <div class="stats-pills">
+      <div class="pill amber-pill" title="Gotas de Ámbar recolectadas">
+        <span class="pill-icon">✨</span>
+        <span id="amber-count">0 / 3</span> Ámbar
+      </div>
+      <div class="pill chaquira-pill" title="Chaquiras obtenidas">
+        <span class="pill-icon">💠</span>
+        <span id="chaquira-count">0</span> Chaquiras
+      </div>
+      <button id="season-toggle-btn" class="pill action-pill" title="Cambiar estación ambiental (Cántaro de Lluvia)">
+        <span id="season-icon">☀️</span>
+        <span id="season-name">Estación Seca</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Indicador Diegético de Estado de Quindi -->
+  <div id="player-status-card">
+    <div class="status-row">
+      <span class="label">Plumas Caudales (Salud):</span>
+      <div id="feathers-container" class="feather-icons">
+        <span class="feather active" id="f-1">🪶</span>
+        <span class="feather active" id="f-2">🪶</span>
+        <span class="feather active" id="f-3">🪶</span>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="label">Néctar (Vuelo):</span>
+      <div class="nectar-bar-wrapper">
+        <div id="nectar-bar-fill"></div>
+      </div>
+    </div>
+    <div class="status-row pollen-slot-row">
+      <span class="label">Polen Activo:</span>
+      <span id="pollen-badge" class="badge-amber">Trepadora Ámbar</span>
+    </div>
+  </div>
+
+  <!-- Panel de Controles / Asistencia de Teclado -->
+  <aside id="controls-guide">
+    <h3>Controles (Quindi)</h3>
+    <ul>
+      <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / Flechas — Moverse en el plano</li>
+      <li><kbd>Espacio</kbd> — Saltar / Mantener para Aletear (planeo)</li>
+      <li><kbd>Shift</kbd> — Dardo Aéreo (Air Dash en 8 dir)</li>
+      <li><kbd>Q</kbd> — <strong>Reversa</strong> (Invertir velocidad instantánea)</li>
+      <li><kbd>E</kbd> — Libar flor / Sembrar Estela</li>
+      <li><kbd>C</kbd> — Alternar Cántaro de Lluvia (Temporada)</li>
+    </ul>
+    <div class="legal-badge">
+      🛡️ <strong>Blindaje PI:</strong> IP 100% original. Sin marcas ni patentes activas. <a href="IP-AUDIT.md" target="_blank">Ver Auditoría</a>
+    </div>
+  </aside>
+
+  <!-- Scripts: Three.js vía CDN + Juego en Vanilla ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
