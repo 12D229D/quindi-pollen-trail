@@ -4,7 +4,7 @@
 > **Género:** Plataformas y aventura 3D de sandbox (colecciones, exploración, desafíos compactos)
 > **Público:** Para todo público (PEGI 7 / ESRB E), con un techo de habilidad alto para jugadores expertos y speedrunners
 > **Plataformas objetivo:** PC (Steam), consolas actuales; vertical slice en navegador (WebGL/WebGPU)
-> **Autoría:** IP 100 % original del portafolio Codex — v0.1, 2026-10-11
+> **Autoría:** IP 100 % original del portafolio Future Systems — v0.1, 2026-10-11
 
 ---
 
